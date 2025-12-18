@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>connecter</title>
+    <link rel="stylesheet" href="connecter.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Créer votre compte</h2>
+        <form id="userForm">
+            
+            <label>Nom :</label>
+            <input type="text" id="nom" required>
+
+            <label>Prénoms :</label>
+            <input type="text" id="prenoms" required>
+
+            <label>Filière :</label>
+            <select id="filiere" required>
+                <option value="">Sélectionner...</option>
+                <option value="Informatique & Système">Informatique & Système</option>
+                <option value="Itélligence Artificielle et Big Data">Informatique & Système</option>
+                <option value="Logistique et Transport">Informatique & Système</option>
+                <option value="Génie Logiciel"></option>
+                <option value="Système et Réseau Informatique">Informatique & Système</option>
+                <option value="Génie Mécanique"></option>
+                <option value="Génie Civil">Génie Civil</option>
+                <option value="Génie Électrique">Génie Électrique</option>
+                
+            </select>
+
+            <label>Licence :</label>
+            <select id="licence" required>
+                <option value="">Sélectionner...</option>
+                <option value="L1">Licence 1</option>
+                <option value="L2">Licence 2</option>
+                <option value="L3">Licence 3</option>
+            </select>
+
+            <label>Semestre :</label>
+            <select id="semestre" required>
+                <option value="">Sélectionner...</option>
+                <option value="Semestre 1">Semestre 1</option>
+                <option value="Semestre 2">Semestre 2</option>
+                <option value="Semestre 3">Semestre 3</option>
+                <option value="Semestre 4">Semestre 4</option>
+                <option value="Semestre 5">Semestre 5</option>
+                <option value="Semestre 6">Semestre 6</option>
+            </select>
+
+            <button type="submit">Créer et accéder</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+       let nom = localStorage.getItem("nom");
+        let prenoms = localStorage.getItem("prenoms");
+        let filiere = localStorage.getItem("filiere");
+        let licence = localStorage.getItem("licence");
+        let semestre = localStorage.getItem("semestre");
+
+        if (nom && prenoms && filiere && licence && semestre) {
+            window.location.replace("./outils.html");
+        }
+
+        document.getElementById("userForm").addEventListener("submit", function(e){
+            e.preventDefault();
+
+            localStorage.setItem("nom", document.getElementById("nom").value);
+            localStorage.setItem("prenoms", document.getElementById("prenoms").value);
+            localStorage.setItem("filiere", document.getElementById("filiere").value);
+            localStorage.setItem("licence", document.getElementById("licence").value);
+            localStorage.setItem("semestre", document.getElementById("semestre").value);
+            window.location.replace("./outils.html");
+        });
+    </script>
+
+</body>
+</html>
+</body>
+</html>
